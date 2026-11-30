@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130b">
+<link rel="stylesheet" href="styles.css?v=20261130c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HVACBusiness","name":"A-Mack HVAC","founder":"Anthony McElroy","telephone":"+1-267-247-6970","email":"a.mackhvac@gmail.com","url":"https://www.amackhvac.com/","logo":"assets/logo.png","image":"assets/anthony-van.jpg","openingHours":"Mo-Su 00:00-23:59","priceRange":"$$",
 "address":{"@type":"PostalAddress","addressLocality":"Jamison","addressRegion":"PA","postalCode":"18929","addressCountry":"US"},
@@ -314,20 +314,30 @@
 <section class="areas" id="areas">
   <div class="wrap">
     <div class="head head--split">
-      <div><span class="slant slant--gold">Service areas</span><h2>HVAC service near you in Southeastern PA</h2></div>
-      <p>Three local locations serving four counties. Don't see your town? Call; we're probably already nearby.</p>
+      <div><span class="slant slant--gold">Service areas</span><h2>Four counties. Three local shops.</h2></div>
+      <p>Pick your county to see the towns we cover. Don't see yours? Call <a href="tel:2672476970">(267) 247-6970</a>. We're probably already nearby.</p>
     </div>
-    <div class="areas__grid">
-      <div class="locs">
-        <div class="loc"><b>Jamison HQ</b><span>Jamison, PA 18929</span></div>
-        <div class="loc"><b>New Britain</b><span>300 Pheasant Run Dr, New Britain, PA 18901</span></div>
-        <div class="loc"><b>Perkasie</b><span>1004 PA-313, Perkasie, PA 18944</span></div>
+    <div class="ar">
+      <div class="ar__pick">
+        <div class="ar__tabs" role="tablist" aria-label="Choose a county">
+          <button role="tab" aria-selected="true" class="on" data-c="bucks" style="--c:var(--green)"><b>Bucks</b><span>County</span></button>
+          <button role="tab" aria-selected="false" data-c="mont" style="--c:var(--blue)"><b>Montgomery</b><span>County</span></button>
+          <button role="tab" aria-selected="false" data-c="phl" style="--c:var(--gold)"><b>Philadelphia</b><span>Northeast</span></button>
+          <button role="tab" aria-selected="false" data-c="delco" style="--c:#7fb8e6"><b>Delaware</b><span>County</span></button>
+        </div>
+        <div class="ar__panel" role="tabpanel" aria-live="polite">
+          <div class="ar__top"><h3 id="arName">Bucks County</h3><span class="ar__count" id="arCount">12 towns</span></div>
+          <ul class="ar__towns" id="arTowns"></ul>
+          <a class="ar__call" href="tel:2672476970"><span>Not on the list?</span><b>Call (267) 247-6970</b></a>
+        </div>
       </div>
-      <div class="counties">
-        <div class="cty cty--g"><h3>Bucks County</h3><p>Jamison · New Britain · Perkasie · Doylestown · Chalfont · Warrington · Warminster · Sellersville · Dublin · Furlong · Richboro · Newtown</p></div>
-        <div class="cty cty--b"><h3>Montgomery County</h3><p>Horsham · Hatboro · Willow Grove · Abington · Huntingdon Valley · Jenkintown · Lansdale · North Wales</p></div>
-        <div class="cty cty--y"><h3>Philadelphia</h3><p>Northeast Philadelphia · Somerton · Bustleton · Fox Chase · Mayfair</p></div>
-        <div class="cty cty--w"><h3>Delaware County</h3><p>Media · Springfield · Havertown · Drexel Hill · Broomall</p></div>
+      <div class="ar__side">
+        <div class="ar__map"><iframe id="arMap" title="Map of the selected service county" src="https://www.google.com/maps?q=Bucks+County,+PA&amp;z=9&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="ar__locs">
+          <a class="ar__loc" href="https://www.google.com/maps/search/?api=1&amp;query=Jamison,+PA+18929" target="_blank" rel="noopener"><b>Jamison</b><span>Headquarters</span><i>Directions →</i></a>
+          <a class="ar__loc" href="https://www.google.com/maps/search/?api=1&amp;query=300+Pheasant+Run+Dr,+New+Britain,+PA+18901" target="_blank" rel="noopener"><b>New Britain</b><span>300 Pheasant Run Dr</span><i>Directions →</i></a>
+          <a class="ar__loc" href="https://www.google.com/maps/search/?api=1&amp;query=1004+PA-313,+Perkasie,+PA+18944" target="_blank" rel="noopener"><b>Perkasie</b><span>1004 PA-313</span><i>Directions →</i></a>
+        </div>
       </div>
     </div>
   </div>
@@ -428,6 +438,17 @@ document.getElementById('vTitle').textContent=t;document.getElementById('vText')
 document.getElementById('toolCta').dataset.service=sys==='Air conditioner'?(k==='x'?'AC Installation & Replacement':'AC Repair'):(k==='x'?'Heating Installation & Replacement':'Heating Repair');}
 age.addEventListener('input',calc);cost.addEventListener('input',calc);calc();
 document.getElementById('toolCta').addEventListener('click',e=>{const v=e.currentTarget.dataset.service;[...sel.options].forEach(o=>{if(o.text===v)sel.value=o.value})});
+// service area picker
+const AR={bucks:{n:'Bucks County',q:'Bucks+County,+PA',z:9,t:['Jamison','New Britain','Perkasie','Doylestown','Chalfont','Warrington','Warminster','Sellersville','Dublin','Furlong','Richboro','Newtown']},
+mont:{n:'Montgomery County',q:'Montgomery+County,+PA',z:9,t:['Horsham','Hatboro','Willow Grove','Abington','Huntingdon Valley','Jenkintown','Lansdale','North Wales']},
+phl:{n:'Philadelphia',q:'Northeast+Philadelphia,+PA',z:11,t:['Northeast Philadelphia','Somerton','Bustleton','Fox Chase','Mayfair']},
+delco:{n:'Delaware County',q:'Delaware+County,+PA',z:10,t:['Media','Springfield','Havertown','Drexel Hill','Broomall']}};
+const arT=document.getElementById('arTowns'),arM=document.getElementById('arMap');
+function arSet(k,map){const c=AR[k];document.getElementById('arName').textContent=c.n;document.getElementById('arCount').textContent=c.t.length+' towns';
+arT.innerHTML=c.t.map(t=>'<li>'+t+'</li>').join('');if(map)arM.src='https://www.google.com/maps?q='+c.q+'&z='+c.z+'&output=embed';
+document.querySelectorAll('.ar__tabs button').forEach(b=>{const on=b.dataset.c===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+document.querySelector('.ar').style.setProperty('--ac',getComputedStyle(document.querySelector('.ar__tabs [data-c="'+k+'"]')).getPropertyValue('--c'))}
+document.querySelectorAll('.ar__tabs button').forEach(b=>b.addEventListener('click',()=>arSet(b.dataset.c,true)));arSet('bucks',false);
 </script>
 </body>
 </html>
